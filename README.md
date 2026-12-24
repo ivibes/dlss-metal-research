@@ -35,7 +35,7 @@ The M5 has neural accelerators in its GPU cores and could change this. Nobody ha
 
 - **NVIDIA's DLLs and model weights.** They belong to NVIDIA. Its [license](https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt) does not allow redistribution.
 - **The Metal shaders for Preset M and the code around them.** They are translated from NVIDIA's code. The same license forbids reverse engineering and derived works, so they stay private. So do the tensor layouts and launch parameters.
-- **Full output frames.** Only small crops of our own synthetic scene are shown.
+- **The full sets of output frames.** Only pictures and crops of scenes we drew ourselves are shown.
 
 Please do not open issues that ask for these files.
 
