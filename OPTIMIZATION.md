@@ -30,7 +30,7 @@ Preset M is a window transformer with 12 weighted stages, plus shaders that prep
 
 ## Where the time goes now
 
-The network takes 14.6 of the 16.4 ms, most of it in the transformer blocks. The shaders around it take 1.8 ms. A big further gain on this chip looks unlikely. On an M5, the matrix sums could move to the neural accelerators in the GPU cores. That needs a rewrite and is untested.
+The network takes 14.6 of the 16.4 ms, most of it in the transformer blocks. The shaders around it take 1.8 ms. A big further gain on this chip looks unlikely. On an M5, the matrix sums could move to the neural accelerators in the GPU cores. The [first tensor variants](M5.md) now run on the M3 Max. Testing on M5 hardware is still open.
 
 ## How we checked
 

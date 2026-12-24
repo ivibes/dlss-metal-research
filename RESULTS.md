@@ -2,6 +2,8 @@
 
 Mac: Apple M3 Max, 30 GPU cores, 36 GB, macOS 27.2. Times are GPU time per frame, measured offline with no game running unless stated. "RTX" is an RTX 4090 with NVIDIA's official Linux runtime 310.9.16. The Mac used networks from version 310.8.0.0, so the two sides may differ slightly.
 
+The [M5 shader comparison](M5.md) adds separate paired runs on this same M3 Max, with per-round data and the trained Core ML beauty test.
+
 ## Upscaling speed on the M3 Max
 
 | Upscaler | 1110x624 to 1920x1080 | 960x540 to 1920x1080 |
@@ -79,8 +81,10 @@ From 11.7 ms for the small network at 640x384 to 123.8 ms for the large one at f
 | Preset M, network only | 14.6 ms | about 107 ms |
 | Small neural rendering network, 640x384 | 11.7 ms with all passes | 120 to 133 ms, network only |
 
-Both fit on the Neural Engine completely, but are 7 to 11 times slower there. The neural rendering test used random weights. Small convolution networks do well, see the [speed test](https://github.com/ivibes/neural-engine-frame-tests).
+These early tests used random weights for neural rendering. The [trained asynchronous pass](BEAUTY.md#asynchronous-beauty) now runs through Core ML. Device placement was not independently profiled. Small convolution networks do well, see the [speed test](https://github.com/ivibes/neural-engine-frame-tests).
 
 ## In a game
 
-Preset M with DLSS frame generation ran in one demanding game for a short night session, with the first, slow version (24.8 ms). It rendered about 15 fps and showed about 27. The upscaler and frame generation each finished at least 610 frames without a GPU error. The faster versions have only been tested offline.
+Preset M with DLSS frame generation ran in one demanding game for a short night session, with the first, slow version (24.8 ms). It rendered about 15 fps. The player reported about 27 displayed fps. The upscaler and frame generation each finished at least 610 frames without a GPU error.
+
+In a later game session with the faster 960×540 path and DLSS frame generation, the last 120 upscale samples at completion 970 had a median of 12.745 ms. The sessions used different input sizes and scenes, so their timings cannot isolate a software speedup. The [beauty notes](BEAUTY.md#asynchronous-beauty) describe another early session.

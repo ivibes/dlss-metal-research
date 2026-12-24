@@ -1,0 +1,269 @@
+{
+  "chip": "Apple M3 Max",
+  "gpu_cores": 30,
+  "macos": "27.2",
+  "preset_m": {
+    "power": "AC",
+    "low_power_mode": false,
+    "picked_automatically": "M3 shaders",
+    "gpu_ms": {
+      "Preset M 960x540, M3 shaders": {
+        "median": 12.99,
+        "rounds": [
+          13.0,
+          12.98,
+          12.98,
+          13.01
+        ]
+      },
+      "Preset M 960x540, M5": {
+        "median": 13.48,
+        "rounds": [
+          13.49,
+          13.47,
+          13.46,
+          13.49
+        ]
+      },
+      "Preset M 960x540, M5 wide": {
+        "median": 19.03,
+        "rounds": [
+          19.03,
+          19.035,
+          18.965,
+          19.04
+        ]
+      },
+      "Preset M 1110x624, M3 shaders": {
+        "median": 16.82,
+        "rounds": [
+          16.8,
+          16.84,
+          16.86,
+          16.81
+        ]
+      },
+      "Preset M 1110x624, M5": {
+        "median": 17.36,
+        "rounds": [
+          17.36,
+          17.44,
+          17.35,
+          17.365
+        ]
+      },
+      "Preset M 1110x624, M5 wide": {
+        "median": 24.7,
+        "rounds": [
+          24.755,
+          24.645,
+          24.675,
+          24.73
+        ]
+      },
+      "M 960x540 + beauty 640x384, M3 shaders": {
+        "median": 25.35,
+        "rounds": [
+          25.355,
+          25.33,
+          25.35,
+          25.395
+        ]
+      },
+      "M 960x540 + beauty 640x384, M5 beauty": {
+        "median": 24.44,
+        "rounds": [
+          24.475,
+          24.395,
+          24.48,
+          24.41
+        ]
+      },
+      "M 960x540 + beauty 640x384, M5 both": {
+        "median": 24.88,
+        "rounds": [
+          24.875,
+          24.895,
+          24.88,
+          24.885
+        ]
+      }
+    },
+    "vs_rtx_db": {
+      "960x540, M3 shaders": 48.05,
+      "960x540, M5": 48.38,
+      "960x540, M5 wide": 48.38,
+      "1110x624, M3 shaders": 48.16,
+      "1110x624, M5": 48.47,
+      "1110x624, M5 wide": 48.47
+    },
+    "neural_cores": {
+      "640x384": {
+        "updates_per_second": 7.1,
+        "ms": 133
+      },
+      "448x256": {
+        "updates_per_second": 14.6,
+        "ms": 63
+      }
+    }
+  },
+  "preset_k": {
+    "library_target": "27.2",
+    "supports_apple10": false,
+    "tensor_vs_simd": {
+      "object": {
+        "psnr_db": null,
+        "peak_rgb_error": 0,
+        "identical_rgb": true
+      },
+      "fast": {
+        "psnr_db": null,
+        "peak_rgb_error": 0,
+        "identical_rgb": true
+      }
+    },
+    "tensor_gpu_time_reduction_percent": {
+      "object": -19.08,
+      "fast": -16.72
+    },
+    "measurements": {
+      "k-object-simd": {
+        "runs": [
+          {
+            "n": 24,
+            "median_ms": 7.88119,
+            "p95_ms": 8.23612
+          },
+          {
+            "n": 24,
+            "median_ms": 7.38458,
+            "p95_ms": 7.9445
+          },
+          {
+            "n": 24,
+            "median_ms": 7.55723,
+            "p95_ms": 8.18275
+          },
+          {
+            "n": 24,
+            "median_ms": 7.3714,
+            "p95_ms": 8.133
+          }
+        ],
+        "quality": {
+          "psnr_db": 61.6397,
+          "peak_rgb_error": 0.1704102,
+          "identical_rgb": false
+        },
+        "pooled": {
+          "n": 96,
+          "median_ms": 7.44844,
+          "p95_ms": 8.18275
+        }
+      },
+      "k-object-tensor": {
+        "runs": [
+          {
+            "n": 24,
+            "median_ms": 8.85219,
+            "p95_ms": 9.46425
+          },
+          {
+            "n": 24,
+            "median_ms": 9.48231,
+            "p95_ms": 9.817
+          },
+          {
+            "n": 24,
+            "median_ms": 8.85281,
+            "p95_ms": 9.35063
+          },
+          {
+            "n": 24,
+            "median_ms": 8.84658,
+            "p95_ms": 9.18983
+          }
+        ],
+        "quality": {
+          "psnr_db": 61.6397,
+          "peak_rgb_error": 0.1704102,
+          "identical_rgb": false
+        },
+        "pooled": {
+          "n": 96,
+          "median_ms": 8.86977,
+          "p95_ms": 9.65062
+        }
+      },
+      "k-fast-tensor": {
+        "runs": [
+          {
+            "n": 24,
+            "median_ms": 9.20825,
+            "p95_ms": 9.70617
+          },
+          {
+            "n": 24,
+            "median_ms": 8.74035,
+            "p95_ms": 9.60613
+          },
+          {
+            "n": 24,
+            "median_ms": 8.84913,
+            "p95_ms": 9.4075
+          },
+          {
+            "n": 24,
+            "median_ms": 8.83883,
+            "p95_ms": 9.43746
+          }
+        ],
+        "quality": {
+          "psnr_db": 63.68206,
+          "peak_rgb_error": 0.1801758,
+          "identical_rgb": false
+        },
+        "pooled": {
+          "n": 96,
+          "median_ms": 8.84463,
+          "p95_ms": 9.61337
+        }
+      },
+      "k-fast-simd": {
+        "runs": [
+          {
+            "n": 24,
+            "median_ms": 7.37504,
+            "p95_ms": 8.44625
+          },
+          {
+            "n": 24,
+            "median_ms": 7.3614,
+            "p95_ms": 8.04438
+          },
+          {
+            "n": 24,
+            "median_ms": 7.62554,
+            "p95_ms": 8.13571
+          },
+          {
+            "n": 24,
+            "median_ms": 8.01408,
+            "p95_ms": 8.22617
+          }
+        ],
+        "quality": {
+          "psnr_db": 63.68206,
+          "peak_rgb_error": 0.1801758,
+          "identical_rgb": false
+        },
+        "pooled": {
+          "n": 96,
+          "median_ms": 7.57781,
+          "p95_ms": 8.22617
+        }
+      }
+    }
+  }
+}

@@ -6,7 +6,7 @@ Can NVIDIA's DLSS networks run on a Mac, how fast, and how close to a real RTX c
 
 ## Answers
 
-All Mac numbers are from one M3 Max (30 GPU cores, 36 GB, macOS 27.2). Upscaling is 1110x624 to 1920x1080.
+All Mac numbers are from one M3 Max (30 GPU cores, 36 GB, macOS 27.2). Unless specified, upscaling is 1110x624 to 1920x1080.
 
 | Question | Answer |
 |---|---|
@@ -15,10 +15,10 @@ All Mac numbers are from one M3 Max (30 GPU cores, 36 GB, macOS 27.2). Upscaling
 | Is it faster than what a Mac already has? | No. FSR 4 Lite takes 1.9 ms and MetalFX 0.35 ms. |
 | Is it better? | For thin moving lines, Preset M is. See the picture below. |
 | Does DLSS frame generation help? | No. At best it costs the GPU as much as MetalFX frame interpolation. |
-| Can the Neural Engine take over? | Only the small convolution parts of frame generation. Transformers are far too slow there. |
-| Is the neural rendering ("beauty") pass usable? | Not on this Mac. The smallest version takes 11.7 ms on top of everything else. |
+| Can the Neural Engine take over? | Full Preset M is too slow. Asynchronous beauty can reuse results between updates. |
+| Is the neural rendering ("beauty") pass usable? | GPU beauty adds 11.7 ms or more. Core ML delivered 7.1 to 14.6 updates/s with a risk of stale lighting. |
 
-The M5 has neural accelerators in its GPU cores and could change this. Nobody has tested it here.
+**24 December update** — [M5 shader experiments and raw timings](M5.md). On the M3 Max, tensor operations slowed both upscalers but saved 0.91 ms when applied to GPU beauty alone. M5 hardware remains untested.
 
 ![One-pixel wires in motion on an RTX 4090: K breaks up, M and L stay whole](images/rtx-presets.png)
 

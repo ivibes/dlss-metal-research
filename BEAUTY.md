@@ -26,14 +26,19 @@ A game at 25 rendered fps has 40 ms per frame. The smallest version alone would 
 - **The look depends on the internal size.** A larger size is not simply a sharper version of the smaller one.
 - It does not repair thin lines. On a moving wire 13.6% of the samples were missing without the pass and 13.8 to 14.4% with it.
 
-## On the Neural Engine
+## Asynchronous beauty
 
-The small network at 640x384 fits completely, but takes 120 to 133 ms there. Only its low-resolution middle part is reasonable, at 10 ms. Moving that part would free roughly 4 ms of GPU time by our estimate, and about 7 ms would stay on the GPU. We did not build that. These tests used random weights.
+The first Core ML experiment used random weights and took 120 to 133 ms at 640×384. The new version uses the trained small network. Core ML is configured for CPU and Neural Engine execution. We have no device trace confirming how it split the work.
 
-## Running it less often
+| Network input | Completed updates per second | Prediction time at the sample |
+|---|---:|---:|
+| 640×384 | 7.1 | 133 ms |
+| 448×256 | 14.6 | 63 ms |
 
-We also tried to reuse an older result for newer frames. After two frames, the error around moving objects was 6 to 8 levels, even with motion correction. That is visible, so we would not use it that way.
+The GPU applies the latest finished change before drawing the interface. Motion vectors move it with the scene and the effect fades where the picture no longer matches. A separate offline estimate puts the GPU work around 2 ms per rendered frame. The prediction times above are measured in the background. [See the paired GPU tests and raw data](M5.md).
 
-## Not tested
+The bridge now handles HDR exposure and restores bright highlights. In an early game test at 1280×720 with 640×384 beauty, the sample at frame 480 showed 3.9 updates per second and a result six frames old. That build predates scheduling the next input early. The later offline rates need a new gameplay check.
 
-No comparison with an NVIDIA GPU. No game, no HDR, no moving faces. In a game it would have to run before the interface is drawn, or it would repaint that too.
+## Picture limits
+
+In an earlier reuse test the error around moving objects reached 6 to 8 levels after two frames, even with motion correction. Flat areas can also show square speckle at small sizes. Inspect moving faces, lighting changes and newly revealed edges before drawing conclusions. We have no matched NVIDIA beauty comparison.
