@@ -16,7 +16,7 @@ All Mac numbers are from one M3 Max (30 GPU cores, 36 GB, macOS 27.2). Upscaling
 | Is it better? | For thin moving lines, Preset M is. See the picture below. |
 | Does DLSS frame generation help? | No. At best it costs the GPU as much as MetalFX frame interpolation. |
 | Can the Neural Engine take over? | Only the small convolution parts of frame generation. Transformers are far too slow there. |
-| Is the neural rendering pass usable? | Not on this Mac. The smallest version takes 11.7 ms on top of everything else. |
+| Is the neural rendering ("beauty") pass usable? | Not on this Mac. The smallest version takes 11.7 ms on top of everything else. |
 
 The M5 has neural accelerators in its GPU cores and could change this. Nobody has tested it here.
 
@@ -25,6 +25,8 @@ The M5 has neural accelerators in its GPU cores and could change this. Nobody ha
 ## Read on
 
 - [RESULTS.md](RESULTS.md): every measurement, with its limits
+- [PRESETS.md](PRESETS.md): K, L and M compared, on RTX and on the Mac
+- [BEAUTY.md](BEAUTY.md): the neural rendering pass, with pictures
 - [OPTIMIZATION.md](OPTIMIZATION.md): how Preset M went from 24.7 to 16.4 ms, and what did not help
 - [wire-test](wire-test/): the test scene and the scoring. It works with any temporal upscaler.
 - [neural-engine-frame-tests](https://github.com/ivibes/neural-engine-frame-tests): the Neural Engine speed test, and the frame generation patch
@@ -37,10 +39,12 @@ The M5 has neural accelerators in its GPU cores and could change this. Nobody ha
 
 Please do not open issues that ask for these files.
 
-The work on Preset K and frame generation builds on [Netal](https://github.com/nschlaepfer/Netal), a public project that has its own notes on these rights.
+The work on Preset K, frame generation and the beauty pass builds on [Netal](https://github.com/nschlaepfer/Netal), a public project that has its own notes on these rights.
 
-## License and authorship
+## How this was made
+
+Prepared with two AI models, **Astra 6.3** and **Claude Opus 5.6**, working on my Mac. They wrote the code, ran the tests and wrote these documents on my behalf.
+
+## License
 
 MIT for the text and code here, see [LICENSE](LICENSE). DLSS and RTX are trademarks of NVIDIA. This project has no connection to NVIDIA, AMD or Apple.
-
-AI agents did most of the work on my Mac. Claude (Claude Code) wrote this repository on my behalf.

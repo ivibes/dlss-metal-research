@@ -40,7 +40,7 @@ A gap is a place where a one-pixel wire disappears. The [wire test](wire-test/) 
 | L | 0.00% | 0.21% | 1.37 px |
 | M | 0.00% | 0.03% | 1.39 px |
 
-M and L keep the wire whole but make it thicker.
+M and L keep the wire whole but make it thicker. More in [PRESETS.md](PRESETS.md).
 
 **On the M3 Max:**
 
@@ -70,17 +70,7 @@ The patch and the image comparison are in [neural-engine-frame-tests](https://gi
 
 ## Neural rendering pass
 
-DLSS also has a pass that repaints lighting, skin and materials. We ran its two networks after upscaling:
-
-| Network | Internal size | GPU time |
-|---|---|---:|
-| Small | 640x384 | 11.7 ms |
-| Small | 960x544 | 20.5 ms |
-| Small | 1920x1088 | 68.1 ms |
-| Large | 640x384 | 20.9 ms |
-| Large | 1920x1088 | 123.8 ms |
-
-On the one portrait we tried, it deepened shadows, added skin texture and shifted the colors. It has not been compared with an NVIDIA GPU or tried in a game.
+From 11.7 ms for the small network at 640x384 to 123.8 ms for the large one at full size. See [BEAUTY.md](BEAUTY.md).
 
 ## Neural Engine
 
