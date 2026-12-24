@@ -28,6 +28,7 @@ The M5 has neural accelerators in its GPU cores and could change this. Nobody ha
 - [PRESETS.md](PRESETS.md): K, L and M compared, on RTX and on the Mac
 - [BEAUTY.md](BEAUTY.md): the neural rendering pass, with pictures
 - [OPTIMIZATION.md](OPTIMIZATION.md): how Preset M went from 24.7 to 16.4 ms, and what did not help
+- [FILES.md](FILES.md): the exact files behind these results, with official links and checksums
 - [wire-test](wire-test/): the test scene and the scoring. It works with any temporal upscaler.
 - [neural-engine-frame-tests](https://github.com/ivibes/neural-engine-frame-tests): the Neural Engine speed test, and the frame generation patch
 
